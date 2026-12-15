@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-000716-235E-SunCircularCoprimePermutationDoubleModuli",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "da394356b01b99e13f4210acc5c2b6b3695728b015669203a270fc8715867535",
+      "source": {
+        "revision": "3639a556f7ec1710f5550bd5f889c747d8f8d5d6",
+        "path": "README.md",
+        "sha256": "04be41b039bfcc965e92221be49191438f4c164a6f41f0ab7c1b3b3a2cdf2a59",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page twelve, Remark Three point Nine, part one, final sentence",
+        "prior_credit": "Zhi-Wei Sun proposed this variant by changing the two moduli in his conjecture on circular permutations."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every such $n$ there is a permutation $i_0,i_1,\\ldots,i_n$ of $0,1,\\ldots,n$ with $i_0=0$ and $i_n=n$ in which each cyclic adjacent sum $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ is coprime to both $2n-1$ and $2n+1$.",
+          "title": "Sun’s circular permutation conjecture for the moduli adjacent to twice the size parameter",
+          "value": "This asks whether a single ordering with prescribed endpoints can meet both coprimality conditions for the moduli immediately below and above twice the size parameter."
+        },
+        "zh": {
+          "statement": "证明或否证以下命题。对每个这样的 $n$，都存在 $0,1,\\ldots,n$ 的一个排列 $i_0,i_1,\\ldots,i_n$，满足 $i_0=0$、$i_n=n$，并且每个循环相邻和 $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ 都分别与 $2n-1$ 和 $2n+1$ 互素。",
+          "title": "孙智伟关于二倍参数两侧模数的循环排列猜想",
+          "value": "此题考察能否在固定首尾的同一排列中，让每个相邻和都与二倍参数前后的两个整数互素。"
+        }
+      }
+    }
+  }
 }
