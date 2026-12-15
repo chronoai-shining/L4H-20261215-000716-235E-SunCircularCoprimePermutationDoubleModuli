@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "最小允许值为 1。n = 0 使严格正性前提不成立。n = 3 与 n = 6 分别检验例外之后的奇数与偶数情形。",
+      "clause": "positive-size",
+      "conclusion": "对全部符合前提的 n 断言存在性，范围同时包含奇数 n ≥ 1 和偶数 n ≥ 6，且排除两处指定例外。",
+      "definitions": "正整数与满足 0 < n 的自然数一一对应。参数 n 对应最后一个下标，故标签数为 n+1。",
+      "dependencies": "用自然数的严格次序将正性写成 0 < n。",
+      "hypotheses": "0 < n 后依次还有 n ≠ 2 和 n ≠ 4 两个前提，三个前提共同限制同一个 n。",
+      "nonvacuity": "n = 1 满足所有前提，排列 (0,1) 产生两个和 1，其与 1、3 的 gcd 均为 1。",
+      "quantifiers": "外层 ∀ n : ℕ 位于存在量词之前，要求对每一个满足前提的 n 给出该大小的排列。README 第 5 行的 for every such n 指回第 13 行的范围。",
+      "scope_and_credit": "逐字证据在 README 第 13 行与 Target 第 4 行。量化范围来自孙智伟的 Conjecture 3.9，由评注末句沿用。https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相邻参数 1 和 3 都通过 n ≠ 2 的检查。",
+      "clause": "exclude-two",
+      "conclusion": "n = 2 时此蕴含的前提为假。若加入 n = 2，固定端点和全排列迫使唯一序列 (0,1,2)，边 1 到 2 的和为 3，与 2n−1 = 3 的 gcd 为 3，因而这项排除会影响命题。",
+      "definitions": "自然数 n ≠ 2 表示 n = 2 导致矛盾。",
+      "dependencies": "只用自然数等式、全排列与 gcd 的定义即可核对例外。",
+      "hypotheses": "Conjecture 3.9 在开头明确排除 2。评注指定替换的是模数表达式。",
+      "nonvacuity": "n = 3 满足所有前提，(0,2,1,3) 的循环和为 2、3、4、3，均与 5、7 互素。",
+      "quantifiers": "n ≠ 2 位于全称 n 的三个共同前提中，排除该 n 下的整个排列存在性要求。",
+      "scope_and_credit": "逐字证据在 README 第 13 行与 Target 第 4 行。排除 2 的出处是孙智伟的 Conjecture 3.9。https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若单独检验 n = 4，排列 (0,2,3,1,4) 的循环和是 2、5、4、5、4，均与 7、9 互素。这个例子说明题域例外与该规模是否存在见证是两个数学判断。",
+      "clause": "exclude-four",
+      "conclusion": "n = 4 时，冻结命题的排列存在性条件因前提为假而不作要求。保留例外的依据是原文量词。",
+      "definitions": "自然数 n ≠ 4 表示 n = 4 导致矛盾。",
+      "dependencies": "形式约束用自然数不等，边界示例用循环求和与 gcd。",
+      "hypotheses": "末句引用的 Conjecture 3.9 明列 n ≠ 4，冻结陈述保留该范围。",
+      "nonvacuity": "n = 3 与 n = 5 同时满足正性和两个例外条件。n = 5 的排列 (0,1,4,3,2,5) 的循环和为 1、5、7、5、7、5，均与 9、11 互素。",
+      "quantifiers": "n ≠ 4 是同一个全称 n 在进入排列存在量词前的第三个前提。",
+      "scope_and_credit": "逐字证据在 README 第 13 行与 Target 第 4 行。排除 4 的出处是孙智伟的 Conjecture 3.9。https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时 Fin (n + 1) 有两个元素。一般情况下 n 仍是最后一个有效位置和有效标签。",
+      "clause": "permutation",
+      "conclusion": "从 e 依序读取其自然数值得到原文的排列。反向把原文的 i_j 指派给 j，值域界由标签范围取得，无重复给出单射，标签全出现给出满射，因而得到所需的 e。",
+      "definitions": "Fin (n + 1) 的自然数值恰为 0 到 n。e 是这个有限类型到自身的等价，所以是既单射又满射的位置到标签映射。",
+      "dependencies": "用 Fin、Equiv 和 Fin.val。固定上游的 finRotate_of_list 用 List.Nodup 和成员性建立同样的双射，并在旧模数的结果中使用它。https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L472-L499",
+      "hypotheses": "排列的源和目标使用同一个 n+1，源的每个位置均取值，目标的每个标签均出现。",
+      "nonvacuity": "n = 3 时，(0,2,1,3) 由交换两个中间标签得到，是满足首尾约束的双射。",
+      "quantifiers": "固定任意允许的 n 后，取一个 e，随后在同一个 e 上检验两个端点和每个位置的 gcd 条件。",
+      "scope_and_credit": "逐字证据在 README 第 5 行与 Target 第 5 行。孙智伟在 Conjecture 3.9 指定排列同时覆盖 0 到 n 的所有标签。https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "从 n ≥ 1 得第一个位置与最后一个位置不同。在最小 n = 1 时，两个端点仍是两个位置，且双射一旦固定其中一个，另一个也固定。",
+      "clause": "first-label",
+      "conclusion": "对等式取 Fin.val 得 i_0 = 0，反过来也可由 Fin 元素按自然数值相等得到 e 0 = 0。",
+      "definitions": "两处 0 均为 Fin (n + 1) 中自然数值等于 0 的元素，分别用作位置和标签。",
+      "dependencies": "用 Fin 的零元素和按自然数值的外延性。",
+      "hypotheses": "e 是位置到标签的双射。第一个位置为 0。",
+      "nonvacuity": "n = 1 的恒等排列以 0 开头并满足其余条件。",
+      "quantifiers": "e 0 = 0 是存在见证 e 必须满足的合取项，对每个允许的 n 都要求该等式。",
+      "scope_and_credit": "逐字证据在 README 第 5 行与 Target 第 5 行，端点来自孙智伟的 Conjecture 3.9。https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时 Fin.last 1 的值是 1，闭合边为 1 到 0。",
+      "clause": "last-label",
+      "conclusion": "等式与 i_n = n 等价。结合首端点，闭合和为 n+0。若正整数 d 同时整除 n 和 2n±1，它整除 2n 以及相差 1 的数，遂整除 1，故闭合和与两模数均互素。",
+      "definitions": "Fin.last n 是 Fin (n + 1) 中自然数值为 n 的元素，左侧用作位置，右侧用作标签。",
+      "dependencies": "用 Fin.last、Fin 的外延性与整除对整数差的封闭性。",
+      "hypotheses": "排列有 n+1 个位置，因此位置 n 合法并且是最后一个位置。",
+      "nonvacuity": "n = 3 的见证 (0,2,1,3) 以 3 结束，闭合和 3 与 5、7 均互素。",
+      "quantifiers": "e (Fin.last n) = Fin.last n 与首端点和所有边的约束共同限定同一个 e。",
+      "scope_and_credit": "逐字证据在 README 第 5 行与 Target 第 5 行，端点来自孙智伟的 Conjecture 3.9。https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时两个位置产生 0 到 1 与 1 到 0 两条边。两者在全称量词中各被检验，虽然其和同为 1。",
+      "clause": "cyclic-sums",
+      "conclusion": "在 0 ≤ j < n 处，Lean 求出的和是 i_j+i_{j+1}，在 j = n 处是 i_n+i_0。两个公式穷尽原文的整个列表，允许不同起点具有相同的和。",
+      "definitions": "令 i_j 为 e 在下标 j 的自然数值。finRotate 在 j < n 时返回 j+1，在 j = n 时返回 0。两项先转到自然数再相加，得到普通整数和。",
+      "dependencies": "用 finRotate_last 与 coe_finRotate_of_ne_last 描述循环后继。固定实现第 511 至 520 行直接使用这两条等式。https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L511-L520",
+      "hypotheses": "下标在 0 到 n 上循环，标签取自同一个排列。",
+      "nonvacuity": "n = 3 的 (0,2,1,3) 在四个起点依次给出 2、3、4、3，既有非闭合边也有闭合边。",
+      "quantifiers": "给定同一个 e，∀ i : Fin (n + 1) 覆盖全部 n+1 个起点，包括下标 n。",
+      "scope_and_credit": "逐字证据在 README 第 5 行与 Target 第 6 至 7 行。闭合边 i_n+i_0 明列于孙智伟的 Conjecture 3.9。https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 n = 1 时下模数为 1，两条 gcd 等式都成立。在 n = 7 时模数为 13、15，标签对 (6,7) 的和 13 使下模数条件失败而上模数条件成立，标签对 (1,2) 的和 3 则使上模数条件失败而下模数条件成立。",
+      "clause": "both-moduli",
+      "conclusion": "对每个和 s，Lean 在同一处要求 gcd(s,2n−1) = 1 与 gcd(s,2n+1) = 1，正好对应原文的 coprime to both。任一等式失败就使该位置的合取失败。",
+      "definitions": "互素即最大公因数为 1。n ≥ 1 给出 2n ≥ 2，所以自然数减法的 2*n−1 与普通减法一致，且 2n−1 与 2n+1 都为正。",
+      "dependencies": "用自然数乘加减、Nat.gcd 与合取。固定 Trureturing result 第 526 至 527 行给出 n−1 与 n+1 的两条 gcd 等式。https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L523-L535",
+      "hypotheses": "评注末句用上下两个新模数替换原猜想的两个模数。正性、例外、排列、端点和循环后继都由被引用的原猜想提供。",
+      "nonvacuity": "n = 3 时 (0,2,1,3) 的四个和都同时通过与 5、7 的检验。同一 n 下，符合原猜想的排列 (0,1,2,3) 有边和 5，给出 gcd(5,5) = 5，直接展示固定上游见证与变体要求的差别。",
+      "quantifiers": "同一存在见证 e 的每一个起点 i 均须同时满足两个 gcd 等式。合取的左右两项使用同一相邻和。",
+      "scope_and_credit": "逐字证据在 README 第 5 行与 Target 第 7 至 8 行。孙智伟在 Remark 3.9(i) 末句提出模数替换，原猜想的已知上游结果使用 n−1 与 n+1。https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ac3c830f5951f69331de08811f97ee2f04f9dc527cbfe90eb942ebcad433ebf",
+  "repository": "lean4human/L4H-20261215-000716-235E-SunCircularCoprimePermutationDoubleModuli",
+  "reviewer_operation": "site-review-2uDPETeyXMbw-eX3FQI1X4V3ypxARsMld66vu8mWmhI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-000716-235E-SunCircularCoprimePermutationDoubleModuli 对应冻结修订 1。review-context.json 和 HTTP 200 的 review-envelope.json 正文完全相等，管理详情的题号、当前修订、发布修订与来源坐标相符。README 第 1、5、9、13 行的标题、陈述、出处和假设与登记逐字一致，登记的 leanStatement 与 Target.lean 逐字节相等，包含末尾换行。重算 Target 的 SHA-256 与登记的 targetDigest 一致。题目子目录的 publication-request.json 与同组的 remark-3-9-i.publication-content.json 逐字节一致。原提交中的双语内容与登记对应字段一致，登记补充了中英文的学科标签。https://github.com/lean4human/L4H-20261215-000716-235E-SunCircularCoprimePermutationDoubleModuli/blob/3639a556f7ec1710f5550bd5f889c747d8f8d5d6/README.md https://github.com/lean4human/L4H-20261215-000716-235E-SunCircularCoprimePermutationDoubleModuli/blob/3639a556f7ec1710f5550bd5f889c747d8f8d5d6/lean/targets/proposition/Target.lean\n\n原始 PDF 的 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与 identity.json 一致。首页署名 Zhi-Wei Sun，列有 2019 年期刊信息与 arXiv 第九版 2020 年 3 月 2 日的日期。第 12 页 Remark 3.9(i) 末句为 “We also guess that n ± 1 in Conjecture 3.9 can be replaced by 2n ± 1.” 同页 Conjecture 3.9 给出对全部正整数 n 除 2、4 的量化、0 到 n 的排列、固定首尾，以及包括 i_n+i_0 在内的 n+1 个相邻和。末句按所指原猜想替换两个模数，因而这些条件都进入冻结目标。README 的 “Prove or disprove” 是对该猜想的求解指令，Target 中的 wishpool_target_prop 定义被求解的肯定命题。评注前一句的 n = 7、模数 90 是单独的例子。代入末句变体的 n = 7 得模数 13、15。登记把孙智伟列为原猜想提出者，并以 2020 年标注本次所引版本。2013 年 9 月 7 日是同页 Conjecture 3.9 标注的日期。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=12\n\n依照 identity.json 重算 Trureturing 提交 dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8 的 dossier、Lean、Blueprint、Library 四个快照的 SHA-256 和 Git blob 标识，均与记录一致。dossier 和 Library 都独立列出评注的变体。Lean 的 result 第 523 至 527 行与冻结命题共享范围、排列、端点及循环下标，其两个 gcd 使用 n−1 和 n+1。Blueprint 的 proved 标记绑定 Conjecture 3.9 及该声明。来源组目录的 Solution.lean 固定同一提交，引入 n 和三个前提后直接调用 result，且两边结论的两个模数不同。具体地，n = 3 时固定实现走第一种奇数排列 (0,1,2,3)，其相邻和 1、3、5、3 均与 2、4 互素。其中的边和 5 与冻结目标的模数 5 的 gcd 为 5。对本题的可用实施材料核对限于静态源码，冻结登记的 open-question 与所给来源相符。本次 disposition 支持冻结的命题对应与归功。https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/Problems/sun-2013-circular-coprime-permutation.md https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L372-L410 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L448-L535 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/Blueprint/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.scribe.cs https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/Library/PermutationPatterns/sun2013additive.md\n\n所给 remark3Item2 的 request.json 对应的 response.json 和 after.json 均为 HTTP 200，后续 review state 为 submitted，disclosure.json 的 outcome 为 accepted。剔除 agentDisclosure 后将请求按键排序并紧凑序列化，SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与该披露的 requestDigest 一致。对响应正文执行同样的序列化，SHA-256 为 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6，与 responseDigest 一致。本证据沿用该请求核心的冻结坐标、review_scope、双语纯文本 reading、逐字 clauses、逐条数学审计及 supported 和 matches 枚举值。",
+  "source_digest": "04be41b039bfcc965e92221be49191438f4c164a6f41f0ab7c1b3b3a2cdf2a59",
+  "target_id": "proposition"
+}

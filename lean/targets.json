@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "da394356b01b99e13f4210acc5c2b6b3695728b015669203a270fc8715867535",
-      "source": {
-        "revision": "3639a556f7ec1710f5550bd5f889c747d8f8d5d6",
-        "path": "README.md",
-        "sha256": "04be41b039bfcc965e92221be49191438f4c164a6f41f0ab7c1b3b3a2cdf2a59",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Page twelve, Remark Three point Nine, part one, final sentence",
-        "prior_credit": "Zhi-Wei Sun proposed this variant by changing the two moduli in his conjecture on circular permutations."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove that for every such $n$ there is a permutation $i_0,i_1,\\ldots,i_n$ of $0,1,\\ldots,n$ with $i_0=0$ and $i_n=n$ in which each cyclic adjacent sum $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ is coprime to both $2n-1$ and $2n+1$.",
@@ -35,7 +23,43 @@
           "title": "孙智伟关于二倍参数两侧模数的循环排列猜想",
           "value": "此题考察能否在固定首尾的同一排列中，让每个相邻和都与二倍参数前后的两个整数互素。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n = 1 时两个位置给出两条有向相邻边，两个和都为 1，模数为 1 和 3。n = 0、2、4 分别被相应前提排除。对每个允许的 n，闭合和为 n，由任一 n 的因子若也整除 2n±1 就整除 1，可知它自动满足两条互素条件。",
+        "correspondence": {
+          "conclusion": "同一个排列以 0 起始、以 n 结束，每一对循环相邻项的和都分别与 2n−1 和 2n+1 互素。",
+          "correspondence": "Target 第 4 行给出对 n 的全称量词和三个前提。第 5 行以有限类型等价表达每个标签恰好出现一次的排列，并给出两个固定点。第 6 至 8 行把自然数相邻和的两条 gcd 等式置于同一个全称量词下，并由 finRotate 实现闭合边。",
+          "definitions": "排列的下标和取值都为 0 到 n，循环相邻和依次用后继下标，把最后一个下标 n 的后继定为 0。两个正整数互素等价于它们的最大公因数为 1。",
+          "hypotheses": "对每个正整数 n，且 n ≠ 2、n ≠ 4，断言存在一个满足要求的排列。n 可以是奇数或偶数，且无上界。",
+          "reviewer": "site-review-2uDPETeyXMbw-eX3FQI1X4V3ypxARsMld66vu8mWmhI",
+          "scope": "本次审批针对冻结修订 1 对 Remark 3.9(i) 末句的陈述与归功。原文同一段的 A228886 引用和模数 90 的例子是相关背景。Remark 3.9(ii) 的奇数构造及固定 Trureturing result 处理使用 n−1 和 n+1 的 Conjecture 3.9。https://arxiv.org/pdf/1309.1679v9#page=12 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L522-L535",
+          "source_statement": "孙智伟在《Some new problems in additive combinatorics》arXiv:1309.1679v9 的 PDF 第 12 页、页眉编号 12，Remark 3.9(i) 末句提出把 Conjecture 3.9 的 n ± 1 换成 2n ± 1。原猜想给出正整数范围、两个例外、排列、首尾与相邻和的完整语境。https://arxiv.org/pdf/1309.1679v9#page=12"
+        },
+        "dependencies": "Target 导入 Mathlib，使用自然数、有限类型 Fin、等价、Fin.last、finRotate、到自然数的强制转换和 Nat.gcd。固定 Trureturing 源码第 511 至 520 行用 finRotate_last 与 coe_finRotate_of_ne_last 给出循环后继的两个分支。https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L511-L520",
+        "domains": "n 取除 2 与 4 外的全部正整数。排列的下标和标签都在 Fin (n + 1)，相邻标签转为自然数后相加，两条互素条件都在自然数中解释。",
+        "evidence": {
+          "audit_sha256": "e55cd039369f96dc1dd9e0b430dbaeeb663fe401489b396343f44a630066105c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9ac3c830f5951f69331de08811f97ee2f04f9dc527cbfe90eb942ebcad433ebf"
+        },
+        "nonvacuity": "n = 1 的排列 (0,1) 和 n = 3 的排列 (0,2,1,3) 分别满足模数 (1,3) 与 (5,7) 的条件。允许的偶数 n = 6 可取 (0,1,2,3,5,4,6)，循环和为 1、3、5、8、9、10、6，均与 11 和 13 互素。",
+        "preparer": "site-publication-3639a556f7ec1710f5550bd5f889c747d8f8d5d6",
+        "reviewer": "site-review-2uDPETeyXMbw-eX3FQI1X4V3ypxARsMld66vu8mWmhI",
+        "source_sha256": "04be41b039bfcc965e92221be49191438f4c164a6f41f0ab7c1b3b3a2cdf2a59",
+        "target_digest": "da394356b01b99e13f4210acc5c2b6b3695728b015669203a270fc8715867535"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page twelve, Remark Three point Nine, part one, final sentence",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun proposed this variant by changing the two moduli in his conjecture on circular permutations.",
+        "revision": "3639a556f7ec1710f5550bd5f889c747d8f8d5d6",
+        "sha256": "04be41b039bfcc965e92221be49191438f4c164a6f41f0ab7c1b3b3a2cdf2a59"
+      },
+      "state": "ready",
+      "target_digest": "da394356b01b99e13f4210acc5c2b6b3695728b015669203a270fc8715867535"
     }
   }
 }

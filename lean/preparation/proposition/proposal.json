@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive integer",
+      "id": "positive-size",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n\\ne 2$",
+      "id": "exclude-two",
+      "lean_fragment": "n ≠ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n\\ne 4$",
+      "id": "exclude-four",
+      "lean_fragment": "n ≠ 4 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a permutation $i_0,i_1,\\ldots,i_n$ of $0,1,\\ldots,n$",
+      "id": "permutation",
+      "lean_fragment": "∃ e : Fin (n + 1) ≃ Fin (n + 1),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$i_0=0$",
+      "id": "first-label",
+      "lean_fragment": "e 0 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$i_n=n$",
+      "id": "last-label",
+      "lean_fragment": "e (Fin.last n) = Fin.last n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each cyclic adjacent sum $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$",
+      "id": "cyclic-sums",
+      "lean_fragment": "∀ i : Fin (n + 1),\n        Nat.gcd ((e i : ℕ) + (e (finRotate (n + 1) i) : ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is coprime to both $2n-1$ and $2n+1$.",
+      "id": "both-moduli",
+      "lean_fragment": "Nat.gcd ((e i : ℕ) + (e (finRotate (n + 1) i) : ℕ)) (2 * n - 1) = 1 ∧\n        Nat.gcd ((e i : ℕ) + (e (finRotate (n + 1) i) : ℕ)) (2 * n + 1) = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3639a556f7ec1710f5550bd5f889c747d8f8d5d6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement uses a bijection on the positions from zero through the size parameter. It fixes the first and last labels and requires both coprimality conditions on each edge of the same cycle, including the edge that returns to zero.",
+      "credit": "Zhi-Wei Sun proposed the two-modulus variant in Remark 3.9 of Some new problems in additive combinatorics. His odd-size constructions and the Trureturing proof of Conjecture 3.9 concern the two moduli immediately below and above the size parameter itself.",
+      "motivation": "In his study of adjacent sums in circular permutations, Sun asks whether the labels can be ordered with fixed endpoints so that every adjacent sum is coprime to each of the two integers immediately below and above twice the size parameter.",
+      "statement": "Prove or disprove that for every such $n$ there is a permutation $i_0,i_1,\\ldots,i_n$ of $0,1,\\ldots,n$ with $i_0=0$ and $i_n=n$ in which each cyclic adjacent sum $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ is coprime to both $2n-1$ and $2n+1$.",
+      "title": "Sun’s circular permutation conjecture for the moduli adjacent to twice the size parameter"
+    },
+    "zh": {
+      "contribution": "Lean 陈述用从零到参数的有限位置上的双射表示排列，固定首尾两个标签，并要求同一循环中的每条边同时满足两条互素条件，包括回到零的闭合边。",
+      "credit": "孙智伟在《加法组合学中的一些新问题》的评注三点九中提出这一变体。他给出的奇数情形构造以及 Trureturing 对猜想三点九的证明适用于参数本身前后的两个模数。",
+      "motivation": "孙智伟研究循环排列的相邻和时，提出在指定首尾的条件下，能否让每个相邻和都分别与二倍参数前后的两个整数互素。",
+      "statement": "证明或否证以下命题。对每个这样的 $n$，都存在 $0,1,\\ldots,n$ 的一个排列 $i_0,i_1,\\ldots,i_n$，满足 $i_0=0$、$i_n=n$，并且每个循环相邻和 $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ 都分别与 $2n-1$ 和 $2n+1$ 互素。",
+      "title": "孙智伟关于二倍参数两侧模数的循环排列猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-000716-235E-SunCircularCoprimePermutationDoubleModuli",
+  "review_scope": {
+    "boundary_cases": "n = 1 时两个位置给出两条有向相邻边，两个和都为 1，模数为 1 和 3。n = 0、2、4 分别被相应前提排除。对每个允许的 n，闭合和为 n，由任一 n 的因子若也整除 2n±1 就整除 1，可知它自动满足两条互素条件。",
+    "correspondence": {
+      "conclusion": "同一个排列以 0 起始、以 n 结束，每一对循环相邻项的和都分别与 2n−1 和 2n+1 互素。",
+      "correspondence": "Target 第 4 行给出对 n 的全称量词和三个前提。第 5 行以有限类型等价表达每个标签恰好出现一次的排列，并给出两个固定点。第 6 至 8 行把自然数相邻和的两条 gcd 等式置于同一个全称量词下，并由 finRotate 实现闭合边。",
+      "definitions": "排列的下标和取值都为 0 到 n，循环相邻和依次用后继下标，把最后一个下标 n 的后继定为 0。两个正整数互素等价于它们的最大公因数为 1。",
+      "hypotheses": "对每个正整数 n，且 n ≠ 2、n ≠ 4，断言存在一个满足要求的排列。n 可以是奇数或偶数，且无上界。",
+      "reviewer": "site-review-2uDPETeyXMbw-eX3FQI1X4V3ypxARsMld66vu8mWmhI",
+      "scope": "本次审批针对冻结修订 1 对 Remark 3.9(i) 末句的陈述与归功。原文同一段的 A228886 引用和模数 90 的例子是相关背景。Remark 3.9(ii) 的奇数构造及固定 Trureturing result 处理使用 n−1 和 n+1 的 Conjecture 3.9。https://arxiv.org/pdf/1309.1679v9#page=12 https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L522-L535",
+      "source_statement": "孙智伟在《Some new problems in additive combinatorics》arXiv:1309.1679v9 的 PDF 第 12 页、页眉编号 12，Remark 3.9(i) 末句提出把 Conjecture 3.9 的 n ± 1 换成 2n ± 1。原猜想给出正整数范围、两个例外、排列、首尾与相邻和的完整语境。https://arxiv.org/pdf/1309.1679v9#page=12"
+    },
+    "dependencies": "Target 导入 Mathlib，使用自然数、有限类型 Fin、等价、Fin.last、finRotate、到自然数的强制转换和 Nat.gcd。固定 Trureturing 源码第 511 至 520 行用 finRotate_last 与 coe_finRotate_of_ne_last 给出循环后继的两个分支。https://github.com/the-omega-institute/trureturing/blob/dbc97cd1d4a6072136eac22cb8dbba5ecd8d00a8/D5/S3/Combinatorics/CycleSums/SunCircularCoprimePermutation.lean#L511-L520",
+    "domains": "n 取除 2 与 4 外的全部正整数。排列的下标和标签都在 Fin (n + 1)，相邻标签转为自然数后相加，两条互素条件都在自然数中解释。",
+    "nonvacuity": "n = 1 的排列 (0,1) 和 n = 3 的排列 (0,2,1,3) 分别满足模数 (1,3) 与 (5,7) 的条件。允许的偶数 n = 6 可取 (0,1,2,3,5,4,6)，循环和为 1、3、5、8、9、10、6，均与 11 和 13 互素。",
+    "preparer": "site-publication-3639a556f7ec1710f5550bd5f889c747d8f8d5d6",
+    "reviewer": "site-review-2uDPETeyXMbw-eX3FQI1X4V3ypxARsMld66vu8mWmhI",
+    "source_sha256": "04be41b039bfcc965e92221be49191438f4c164a6f41f0ab7c1b3b3a2cdf2a59",
+    "target_digest": "da394356b01b99e13f4210acc5c2b6b3695728b015669203a270fc8715867535"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page twelve, Remark Three point Nine, part one, final sentence",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed this variant by changing the two moduli in his conjecture on circular permutations.",
+    "revision": "3639a556f7ec1710f5550bd5f889c747d8f8d5d6",
+    "sha256": "04be41b039bfcc965e92221be49191438f4c164a6f41f0ab7c1b3b3a2cdf2a59"
+  },
+  "source_digest": "04be41b039bfcc965e92221be49191438f4c164a6f41f0ab7c1b3b3a2cdf2a59",
+  "sources": {
+    "README.md": {
+      "sha256": "04be41b039bfcc965e92221be49191438f4c164a6f41f0ab7c1b3b3a2cdf2a59"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → n ≠ 2 → n ≠ 4 →\n    ∃ e : Fin (n + 1) ≃ Fin (n + 1), e 0 = 0 ∧ e (Fin.last n) = Fin.last n ∧\n      ∀ i : Fin (n + 1),\n        Nat.gcd ((e i : ℕ) + (e (finRotate (n + 1) i) : ℕ)) (2 * n - 1) = 1 ∧\n        Nat.gcd ((e i : ℕ) + (e (finRotate (n + 1) i) : ℕ)) (2 * n + 1) = 1\n",
+    "state": "preparing",
+    "target_digest": "da394356b01b99e13f4210acc5c2b6b3695728b015669203a270fc8715867535"
+  },
+  "target_id": "proposition"
+}
